@@ -1,0 +1,1 @@
+Copy Forbidden.java into src/main/java/demo/domain of a generated Java CLI to exercise the architectural failure. For the behavior regression, change the ID calculation in Tasks.add from size() + 1 to size(). Restore the source after each acceptance run.
