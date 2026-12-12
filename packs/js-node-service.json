@@ -1,0 +1,70 @@
+{
+  "id": "js-node-service",
+  "extends": [
+    "common"
+  ],
+  "rules": [
+    {
+      "id": "js-node-service.boundaries",
+      "title": "Module boundaries",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*.js",
+          "**/*.mjs",
+          "package.json"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "review",
+          "refactor",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "review",
+      "checkRefs": [],
+      "conflictsWith": [],
+      "source": {
+        "repository": "ecc",
+        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "path": "rules/typescript/testing.md",
+        "reuse": "mechanism"
+      },
+      "body": "Validate request payloads, isolate mutable data per app and close the Fastify instance on shutdown. Keep transport validation next to routes and surface asynchronous errors."
+    },
+    {
+      "id": "js-node-service.behavior",
+      "title": "Exercise observable behavior",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*.js",
+          "**/*.mjs",
+          "package.json"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "review",
+          "refactor",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "mechanical",
+      "checkRefs": [
+        "behavior"
+      ],
+      "conflictsWith": [],
+      "source": {
+        "repository": "ecc",
+        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "path": "rules/typescript/testing.md",
+        "reuse": "mechanism"
+      },
+      "body": "Test the public action and its observable result, including the invalid or repeated action. Use an isolated fixture for mutable state."
+    }
+  ]
+}

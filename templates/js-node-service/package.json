@@ -1,0 +1,23 @@
+{
+  "name": "js-node-service",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "format:check": "prettier --check src test scripts",
+    "lint": "eslint src test scripts",
+    "test": "node --test test/tasks.test.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "fastify": "5.12.8"
+  },
+  "devDependencies": {
+    "prettier": "3.9.10",
+    "eslint": "9.39.4"
+  }
+}
