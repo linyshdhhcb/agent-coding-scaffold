@@ -1,0 +1,9 @@
+{
+  "ecc": "https://github.com/affaan-m/ECC.git",
+  "agent-os": "https://github.com/buildermethods/agent-os.git",
+  "superpowers": "https://github.com/obra/superpowers.git",
+  "spec-kit": "https://github.com/github/spec-kit.git",
+  "bmad-method": "https://github.com/bmad-code-org/BMAD-METHOD.git",
+  "bmad-game-dev-studio": "https://github.com/bmad-code-org/bmad-module-game-dev-studio.git",
+  "archunit": "https://github.com/TNG/ArchUnit.git"
+}

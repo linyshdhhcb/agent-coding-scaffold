@@ -1,0 +1,197 @@
+[
+  {
+    "id": "agent-os",
+    "url": "https://github.com/buildermethods/agent-os.git",
+    "remoteCommit": "e892e61d322759165e7d9173e92c1010406c9f4d",
+    "ref": "main",
+    "localClone": true,
+    "reviewed": [
+      {
+        "path": "LICENSE",
+        "blob": "8af3adfacfa4a8f1cad82807db8c2cd24cda7e7b",
+        "read": "full"
+      },
+      {
+        "path": "config.yml",
+        "blob": "afb94a8fd8706db62ec59b6c6df17880ff956ea6",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "commands/agent-os/index-standards.md",
+        "blob": "7967c6f73417123f08e75a16bf3990da49278692",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "commands/agent-os/inject-standards.md",
+        "blob": "f7875a61bf6d17e9dda1f638a018037018e2c45e",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "scripts/project-install.sh",
+        "blob": "3f7b34a4d9e50a9f1333b7f25e803fe863a77fa3",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "profiles/default/global/tech-stack.md",
+        "blob": "6ed5dbfb078c154927995331ab2666f749b8dc1c",
+        "read": "lines 1–130 or EOF"
+      }
+    ],
+    "decision": "index-standards enumerates files and updates the index. inject-standards chooses entries explicitly or by task. ACS indexes locked documents and selects them locally without a model. The Bash project installer is excluded."
+  },
+  {
+    "id": "superpowers",
+    "url": "https://github.com/obra/superpowers.git",
+    "remoteCommit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "ref": "main",
+    "localClone": true,
+    "reviewed": [
+      {
+        "path": "LICENSE",
+        "blob": "abf0390320aa14406af7a520b9b0739fdda9bf08",
+        "read": "full"
+      },
+      {
+        "path": "skills/verification-before-completion/SKILL.md",
+        "blob": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "skills/executing-plans/scripts/task-done",
+        "blob": "b968e9876cbc13e75cf3ca30c464dbbe1d34b877",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "tests/claude-code/test-executing-plans-scripts.sh",
+        "blob": "b3b9f1312ca4bf858f954ae24a419de0616b719a",
+        "read": "lines 1–130 or EOF"
+      }
+    ],
+    "decision": "task-done writes its ledger only after the test command succeeds. The shell test exercises both success and failure. ACS records evidence per check and leaves failed tasks open."
+  },
+  {
+    "id": "spec-kit",
+    "url": "https://github.com/github/spec-kit.git",
+    "remoteCommit": "425e9b14305d3e19547f36b9371c849c96fe6a74",
+    "ref": "main",
+    "localClone": true,
+    "reviewed": [
+      {
+        "path": "LICENSE",
+        "blob": "28a50fa22639e32febe14e4ffc7a732b0ba8c90a",
+        "read": "full"
+      },
+      {
+        "path": "src/specify_cli/presets/_resolver.py",
+        "blob": "bd3f839cf2d5b4e203df75711d12ba1064478cd7",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "templates/plan-template.md",
+        "blob": "1209d4846f5d5865c08acd15b2ca27bf1d4b4629",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "tests/integration/test_preset_update_workflow.py",
+        "blob": "1049aff7a06377bbb023b73b56a5c28e1bf63098",
+        "read": "lines 1–130 or EOF"
+      }
+    ],
+    "decision": "The preset resolver orders sources and validates registry identifiers. The on-disk preset update test checks state after applying updates. ACS uses strict IDs and disk-based update tests, without a Python CLI dependency."
+  },
+  {
+    "id": "bmad-method",
+    "url": "https://github.com/bmad-code-org/BMAD-METHOD.git",
+    "remoteCommit": "5b9138e610fb5f9d16e302b4be3f5f031f440864",
+    "ref": "main",
+    "localClone": true,
+    "reviewed": [
+      {
+        "path": "LICENSE",
+        "blob": "557212d307dbed13aa72e8f158c9e4a626a3243a",
+        "read": "full"
+      },
+      {
+        "path": "TRADEMARK.md",
+        "blob": "e6ae5784827ee30a0c728e438efa9fbacdac23f2",
+        "read": "full"
+      },
+      {
+        "path": "skills/method/bmad-code-review/SKILL.md",
+        "blob": "81a225a8e1bf5663525b141083923650c2cd783e",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "tests/core-tools/bmad/test_resolve_customization.py",
+        "blob": "058d579a17bef297464632ab5262b0f37a8a3353",
+        "read": "lines 1–130 or EOF"
+      }
+    ],
+    "decision": "Review skills render customized steps and expose a non-interactive mode. The customization test verifies actionable failure and Windows output encoding. ACS keeps review findings separate from mechanical evidence and does not install the renderer."
+  },
+  {
+    "id": "bmad-game-dev-studio",
+    "url": "https://github.com/bmad-code-org/bmad-module-game-dev-studio.git",
+    "remoteCommit": "1bea732e987ecf8d9c1b82695daf8b8c1954edf5",
+    "ref": "main",
+    "localClone": true,
+    "reviewed": [
+      {
+        "path": "LICENSE",
+        "blob": "936bd31361a77fae2958cd4de77c275e20484315",
+        "read": "full"
+      },
+      {
+        "path": "src/workflows/3-technical/gds-game-architecture/checklist.md",
+        "blob": "66f41261e55e02774527566e3b8dae95b9cb7de1",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "src/agents/gds-agent-game-dev/gametest/knowledge/godot-testing.md",
+        "blob": "ab79e093ff9bd230b9b3d30380c23c2d14a55356",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "src/agents/gds-agent-game-dev/gametest/knowledge/unity-testing.md",
+        "blob": "f057933cd5252baee5325ab6d61d096c062bea43",
+        "read": "lines 1–130 or EOF"
+      }
+    ],
+    "decision": "The architecture checklist asks for explicit platform versions and decision coverage. The engine guides distinguish Unity EditMode from PlayMode and show Godot GUT fixtures. ACS uses engine-specific evidence; the Godot sample uses native scene assertions. Cocos is an independent adapter."
+  },
+  {
+    "id": "archunit",
+    "url": "https://github.com/TNG/ArchUnit.git",
+    "remoteCommit": "b15f4753ccd5ffa4815a953192c6b511c5a68b68",
+    "ref": "main",
+    "localClone": true,
+    "reviewed": [
+      {
+        "path": "LICENSE",
+        "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "read": "full"
+      },
+      {
+        "path": "NOTICE",
+        "blob": "645da63af7e94243d3ceb8e98b9b3ef99f811128",
+        "read": "full"
+      },
+      {
+        "path": "archunit-example/example-junit5/src/test/java/com/tngtech/archunit/exampletest/junit5/LayerDependencyRulesTest.java",
+        "blob": "e34b3639dbdd1c99bfe5e53854f890cece314dea",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "archunit-maven-test/verification/TestResultTest.java",
+        "blob": "1f89fababb36089baa26828d20b9c75a0710caed",
+        "read": "lines 1–130 or EOF"
+      },
+      {
+        "path": "archunit-maven-test/pom.xml.template",
+        "blob": "c7218ab15ebc57d3696a32d43b6a372e120c5da5",
+        "read": "lines 1–130 or EOF"
+      }
+    ],
+    "decision": "The JUnit 5 layer example uses noClasses and package dependency predicates. Maven verification reads test results. ACS declares ArchUnit 1.4.2 as a Maven test dependency, tests its own domain imports, and validates new Surefire reports."
+  }
+]
