@@ -1,0 +1,98 @@
+{
+  "id": "java-maven-cli",
+  "extends": [
+    "common"
+  ],
+  "rules": [
+    {
+      "id": "java-maven-cli.boundaries",
+      "title": "Module boundaries",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*.java",
+          "**/pom.xml"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "review",
+          "refactor",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "review",
+      "checkRefs": [],
+      "conflictsWith": [],
+      "source": {
+        "repository": "ecc",
+        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "path": "rules/java/coding-style.md",
+        "reuse": "mechanism"
+      },
+      "body": "Keep domain state independent of CLI, web and Spring classes. Validate titles at entry, return immutable snapshots and handle failures at the transport boundary."
+    },
+    {
+      "id": "java-maven-cli.behavior",
+      "title": "Exercise observable behavior",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*.java",
+          "**/pom.xml"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "review",
+          "refactor",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "mechanical",
+      "checkRefs": [
+        "behavior"
+      ],
+      "conflictsWith": [],
+      "source": {
+        "repository": "ecc",
+        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "path": "rules/java/coding-style.md",
+        "reuse": "mechanism"
+      },
+      "body": "Test the public action and its observable result, including the invalid or repeated action. Use an isolated fixture for mutable state."
+    },
+    {
+      "id": "java-maven-cli.dependency-direction",
+      "title": "Keep the domain independent",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*.java",
+          "**/pom.xml"
+        ],
+        "tasks": [
+          "feature",
+          "architecture",
+          "refactor",
+          "review"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "mechanical",
+      "checkRefs": [
+        "architecture"
+      ],
+      "conflictsWith": [],
+      "source": {
+        "repository": "archunit",
+        "commit": "b15f4753ccd5ffa4815a953192c6b511c5a68b68",
+        "path": "archunit-example/example-junit5/src/test/java/com/tngtech/archunit/exampletest/junit5/LayerDependencyRulesTest.java",
+        "reuse": "dependency"
+      },
+      "body": "Do not reference demo.Main or web/framework types from demo.domain. Run the bytecode import check after package changes."
+    }
+  ]
+}

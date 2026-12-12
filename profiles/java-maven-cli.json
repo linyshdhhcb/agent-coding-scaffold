@@ -1,0 +1,195 @@
+{
+  "id": "java-maven-cli",
+  "kind": "cli",
+  "template": "java-maven-cli",
+  "packs": [
+    "java-maven-cli"
+  ],
+  "agents": [
+    "codex",
+    "claude",
+    "generic"
+  ],
+  "tools": [
+    {
+      "name": "java",
+      "args": [
+        "-version"
+      ],
+      "pattern": "version \"25[.\"]"
+    },
+    {
+      "name": "maven",
+      "args": [
+        "-v"
+      ],
+      "pattern": "Java version: 25[.,]"
+    }
+  ],
+  "checks": [
+    {
+      "id": "build",
+      "category": "build",
+      "command": {
+        "exe": "maven",
+        "args": [
+          "-B",
+          "-Dacs.output={run}/target",
+          "-DskipTests",
+          "package"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "{run}/target/tasks.jar"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 240000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "behavior",
+      "category": "test",
+      "command": {
+        "exe": "maven",
+        "args": [
+          "-B",
+          "-Dacs.output={run}/target",
+          "-Dtest=demo.TasksTest",
+          "test"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "junit",
+          "path": "{run}/target/surefire-reports/TEST-demo.TasksTest.xml"
+        }
+      ],
+      "dependsOn": [],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 240000,
+      "readOnly": true,
+      "ruleRefs": [
+        "java-maven-cli.behavior"
+      ]
+    },
+    {
+      "id": "architecture",
+      "category": "architecture",
+      "command": {
+        "exe": "maven",
+        "args": [
+          "-B",
+          "-Dacs.output={run}/target",
+          "-Dtest=demo.BoundariesTest",
+          "test"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "junit",
+          "path": "{run}/target/surefire-reports/TEST-demo.BoundariesTest.xml"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 240000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "format",
+      "category": "format",
+      "command": {
+        "exe": "maven",
+        "args": [
+          "-B",
+          "spotless:check"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "exit"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 240000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "run",
+      "category": "smoke",
+      "command": {
+        "exe": "java",
+        "args": [
+          "-jar",
+          "{run}/target/tasks.jar",
+          "learn"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "output",
+          "pattern": "^1 learn"
+        }
+      ],
+      "dependsOn": [
+        "build"
+      ],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    }
+  ],
+  "install": [],
+  "markers": [
+    "pom.xml",
+    "src/main/java/demo/domain/Tasks.java",
+    "src/test/java/demo/BoundariesTest.java"
+  ],
+  "support": "Windows generated-project run recorded in docs/support-matrix.md",
+  "validation": {
+    "implementation": "implemented",
+    "contentValidation": "passed",
+    "toolchainValidation": "passed",
+    "agentSessionValidation": "blocked",
+    "platform": "Windows; Linux not exercised"
+  }
+}
