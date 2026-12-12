@@ -1,0 +1,6 @@
+{
+  "name": "TasksGame.Editor",
+  "includePlatforms": [
+    "Editor"
+  ]
+}

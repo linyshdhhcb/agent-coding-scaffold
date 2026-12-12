@@ -1,0 +1,12 @@
+{
+  "name": "TasksGame.Tests",
+  "includePlatforms": [
+    "Editor"
+  ],
+  "references": [
+    "TasksGame"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

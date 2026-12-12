@@ -1,0 +1,151 @@
+{
+  "id": "unity-2d",
+  "kind": "game",
+  "template": "unity-2d",
+  "packs": [
+    "unity-2d"
+  ],
+  "agents": [
+    "codex",
+    "claude",
+    "generic"
+  ],
+  "tools": [
+    {
+      "name": "unity",
+      "args": [
+        "-version"
+      ],
+      "pattern": "6000\\.0\\.42f1"
+    }
+  ],
+  "checks": [
+    {
+      "id": "import",
+      "category": "import",
+      "command": {
+        "exe": "unity",
+        "args": [
+          "-batchmode",
+          "-nographics",
+          "-quit",
+          "-projectPath",
+          "{root}",
+          "-logFile",
+          "{run}/import.log"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "{run}/import.log"
+        }
+      ],
+      "dependsOn": [],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "behavior",
+      "category": "test",
+      "command": {
+        "exe": "unity",
+        "args": [
+          "-batchmode",
+          "-nographics",
+          "-projectPath",
+          "{root}",
+          "-runTests",
+          "-testPlatform",
+          "EditMode",
+          "-testResults",
+          "{run}/editmode.xml",
+          "-logFile",
+          "{run}/edit.log"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "junit",
+          "path": "{run}/editmode.xml"
+        }
+      ],
+      "dependsOn": [
+        "import"
+      ],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": [
+        "unity-2d.behavior"
+      ]
+    },
+    {
+      "id": "build",
+      "category": "build",
+      "command": {
+        "exe": "unity",
+        "args": [
+          "-batchmode",
+          "-nographics",
+          "-quit",
+          "-projectPath",
+          "{root}",
+          "-executeMethod",
+          "CounterBuild.Build",
+          "-output",
+          "{run}/Counter.exe",
+          "-logFile",
+          "{run}/build.log"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "{run}/Counter.exe"
+        }
+      ],
+      "dependsOn": [
+        "behavior"
+      ],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 240000,
+      "readOnly": true,
+      "ruleRefs": []
+    }
+  ],
+  "install": [],
+  "markers": [
+    "ProjectSettings/ProjectVersion.txt",
+    "Assets/Scenes/Counter.unity",
+    "Packages/manifest.json"
+  ],
+  "support": "Windows generated-project run recorded in docs/support-matrix.md",
+  "validation": {
+    "implementation": "implemented",
+    "contentValidation": "passed",
+    "toolchainValidation": "blocked",
+    "agentSessionValidation": "blocked",
+    "platform": "Windows; Linux not exercised"
+  }
+}
