@@ -1,0 +1,40 @@
+import { z } from "zod";
+export const reportSchema = z.object({
+  id: z.string().uuid(),
+  version: z.string(),
+  os: z.string(),
+  start: z.iso.datetime(),
+  end: z.iso.datetime(),
+  profile: z.string(),
+  configHash: z.string(),
+  lockHash: z.string(),
+  gitHead: z.string().nullable(),
+  workspaceHash: z.string(),
+  tools: z.array(
+    z.object({ name: z.string(), ok: z.boolean(), detail: z.string() }),
+  ),
+  preset: z.enum(["quick", "ci"]),
+  coverage: z.enum(["partial", "full"]),
+  exitCode: z.number().int(),
+  report: z.string(),
+  results: z.array(
+    z.object({
+      id: z.string(),
+      required: z.boolean(),
+      status: z.enum([
+        "PASS",
+        "FAIL",
+        "ERROR",
+        "BLOCKED",
+        "NOT_RUN",
+        "NOT_APPLICABLE",
+      ]),
+      reason: z.string(),
+      elapsedMs: z.number(),
+      rawExitCode: z.number().int().nullable(),
+      command: z.array(z.string()),
+      cwd: z.string(),
+      evidence: z.array(z.object({ path: z.string(), sha256: z.string() })),
+    }),
+  ),
+});

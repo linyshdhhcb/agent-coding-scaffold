@@ -1,0 +1,139 @@
+{
+  "id": "common",
+  "extends": [],
+  "rules": [
+    {
+      "id": "common.delivery",
+      "title": "Verify before commit",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "refactor",
+          "review",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "review",
+      "checkRefs": [],
+      "conflictsWith": [],
+      "source": {
+        "repository": "ecc",
+        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "path": "rules/common/testing.md",
+        "reuse": "mechanism"
+      },
+      "body": "Record the observable behavior and its regression case. Run checks that cover the change. Review the diff and record command, result and remaining blockers before committing."
+    },
+    {
+      "id": "common.scope",
+      "title": "Read the smallest relevant rule set",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "refactor",
+          "review",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "review",
+      "checkRefs": [],
+      "conflictsWith": [],
+      "source": {
+        "repository": "agent-os",
+        "commit": "e892e61d322759165e7d9173e92c1010406c9f4d",
+        "path": "commands/agent-os/inject-standards.md",
+        "reuse": "mechanism"
+      },
+      "body": "Use the index to select rules from changed paths and task type. Follow the recorded override reason when a project convention differs."
+    },
+    {
+      "id": "common.evidence",
+      "title": "Record current evidence",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "refactor",
+          "review",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "review",
+      "checkRefs": [],
+      "conflictsWith": [],
+      "source": {
+        "repository": "superpowers",
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "path": "skills/executing-plans/scripts/task-done",
+        "reuse": "mechanism"
+      },
+      "body": "Save the executed command, exit code and fresh evidence for each required check. Leave the task open when a required tool is missing."
+    },
+    {
+      "id": "common.design",
+      "title": "Record a public contract change",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*"
+        ],
+        "tasks": [
+          "architecture",
+          "refactor"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "review",
+      "checkRefs": [],
+      "conflictsWith": [],
+      "source": {
+        "repository": "spec-kit",
+        "commit": "425e9b14305d3e19547f36b9371c849c96fe6a74",
+        "path": "templates/plan-template.md",
+        "reuse": "mechanism"
+      },
+      "body": "Before changing a public API, identify consumers and a migration path. Record the design choice, test boundary and the evidence needed to ship it."
+    },
+    {
+      "id": "common.review",
+      "title": "Review observable risks",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*"
+        ],
+        "tasks": [
+          "review"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "review",
+      "checkRefs": [],
+      "conflictsWith": [],
+      "source": {
+        "repository": "bmad-method",
+        "commit": "5b9138e610fb5f9d16e302b4be3f5f031f440864",
+        "path": "skills/method/bmad-code-review/SKILL.md",
+        "reuse": "mechanism"
+      },
+      "body": "Review the patch for incorrect behavior and compatibility. Record the affected path and reproduction for each finding and verify the fix independently."
+    }
+  ]
+}

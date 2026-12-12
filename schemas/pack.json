@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]*$"
+    },
+    "extends": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9.-]*$"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]*$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "paths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "feature",
+                    "bugfix",
+                    "refactor",
+                    "review",
+                    "architecture"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "paths",
+              "tasks"
+            ],
+            "additionalProperties": false
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "required",
+              "recommended"
+            ]
+          },
+          "verificationKind": {
+            "type": "string",
+            "enum": [
+              "mechanical",
+              "review",
+              "guidance"
+            ]
+          },
+          "checkRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]*$"
+            }
+          },
+          "conflictsWith": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]*$"
+            }
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "type": "string"
+              },
+              "commit": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "reuse": {
+                "type": "string",
+                "enum": [
+                  "original",
+                  "mechanism",
+                  "dependency",
+                  "adapted"
+                ]
+              }
+            },
+            "required": [
+              "repository",
+              "commit",
+              "path",
+              "reuse"
+            ],
+            "additionalProperties": false
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "version",
+          "scope",
+          "level",
+          "verificationKind",
+          "checkRefs",
+          "conflictsWith",
+          "source",
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "extends",
+    "rules"
+  ],
+  "additionalProperties": false
+}
