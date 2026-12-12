@@ -1,0 +1,270 @@
+{
+  "id": "python-fastapi-service",
+  "kind": "service",
+  "template": "python-fastapi-service",
+  "packs": [
+    "python-fastapi-service"
+  ],
+  "agents": [
+    "codex",
+    "claude",
+    "generic"
+  ],
+  "tools": [
+    {
+      "name": "python",
+      "args": [
+        "--version"
+      ],
+      "pattern": "Python 3\\.12\\."
+    },
+    {
+      "name": "venv-python",
+      "args": [
+        "--version"
+      ],
+      "pattern": "Python 3\\.12\\."
+    },
+    {
+      "name": "mypy",
+      "exe": "venv-python",
+      "args": [
+        "-m",
+        "mypy",
+        "--version"
+      ],
+      "pattern": "1\\.15\\.0",
+      "forChecks": [
+        "type"
+      ]
+    },
+    {
+      "name": "ruff",
+      "exe": "venv-python",
+      "args": [
+        "-m",
+        "ruff",
+        "--version"
+      ],
+      "pattern": "0\\.15\\.16",
+      "forChecks": [
+        "lint",
+        "format"
+      ]
+    },
+    {
+      "name": "pytest",
+      "exe": "venv-python",
+      "args": [
+        "-m",
+        "pytest",
+        "--version"
+      ],
+      "pattern": "9\\.0\\.3",
+      "forChecks": [
+        "behavior"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "format",
+      "category": "format",
+      "command": {
+        "exe": "venv-python",
+        "args": [
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "src",
+          "tests"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "exit"
+        }
+      ],
+      "dependsOn": [],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "lint",
+      "category": "lint",
+      "command": {
+        "exe": "venv-python",
+        "args": [
+          "-m",
+          "ruff",
+          "check",
+          "src",
+          "tests"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "exit"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "type",
+      "category": "type",
+      "command": {
+        "exe": "venv-python",
+        "args": [
+          "-m",
+          "mypy",
+          "src"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "exit"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "behavior",
+      "category": "test",
+      "command": {
+        "exe": "venv-python",
+        "args": [
+          "-m",
+          "pytest",
+          "--junitxml={run}/tests.xml"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "junit",
+          "path": "{run}/tests.xml"
+        }
+      ],
+      "dependsOn": [],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": [
+        "python-fastapi-service.behavior"
+      ]
+    },
+    {
+      "id": "wheel",
+      "category": "build",
+      "command": {
+        "exe": "venv-python",
+        "args": [
+          "-m",
+          "build",
+          "--no-isolation",
+          "--wheel",
+          "--outdir",
+          "{run}/wheels"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "{run}/wheels/task_service-1.0.0-py3-none-any.whl"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 240000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "smoke",
+      "category": "smoke",
+      "command": {
+        "exe": "venv-python",
+        "args": [
+          "scripts/wheel_smoke.py",
+          "{run}"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "output",
+          "pattern": "WHEEL_SMOKE_OK"
+        }
+      ],
+      "dependsOn": [
+        "wheel"
+      ],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    }
+  ],
+  "install": [
+    "python",
+    "scripts/bootstrap.py"
+  ],
+  "markers": [
+    "pyproject.toml",
+    "src/task_service/api.py",
+    "tests/test_tasks.py"
+  ],
+  "support": "Windows generated-project run recorded in docs/support-matrix.md",
+  "validation": {
+    "implementation": "implemented",
+    "contentValidation": "passed",
+    "toolchainValidation": "passed",
+    "agentSessionValidation": "blocked",
+    "platform": "Windows; Linux not exercised"
+  }
+}

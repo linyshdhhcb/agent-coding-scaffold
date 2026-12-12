@@ -1,0 +1,68 @@
+{
+  "id": "python-fastapi-service",
+  "extends": [
+    "common"
+  ],
+  "rules": [
+    {
+      "id": "python-fastapi-service.boundaries",
+      "title": "Module boundaries",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*.py",
+          "pyproject.toml"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "review",
+          "refactor",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "review",
+      "checkRefs": [],
+      "conflictsWith": [],
+      "source": {
+        "repository": "ecc",
+        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "path": "rules/python/testing.md",
+        "reuse": "mechanism"
+      },
+      "body": "Create an app per test. Validate request models at the API boundary, use explicit types on public functions, and keep wheel imports independent of the source checkout."
+    },
+    {
+      "id": "python-fastapi-service.behavior",
+      "title": "Exercise observable behavior",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "**/*.py",
+          "pyproject.toml"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "review",
+          "refactor",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "mechanical",
+      "checkRefs": [
+        "behavior"
+      ],
+      "conflictsWith": [],
+      "source": {
+        "repository": "ecc",
+        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "path": "rules/python/testing.md",
+        "reuse": "mechanism"
+      },
+      "body": "Test the public action and its observable result, including the invalid or repeated action. Use an isolated fixture for mutable state."
+    }
+  ]
+}
