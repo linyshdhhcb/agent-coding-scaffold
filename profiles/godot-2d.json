@@ -1,0 +1,170 @@
+{
+  "id": "godot-2d",
+  "kind": "game",
+  "template": "godot-2d",
+  "packs": [
+    "godot-2d"
+  ],
+  "agents": [
+    "codex",
+    "claude",
+    "generic"
+  ],
+  "tools": [
+    {
+      "name": "godot",
+      "args": [
+        "--version"
+      ],
+      "pattern": "^4\\.4\\.1"
+    }
+  ],
+  "checks": [
+    {
+      "id": "import",
+      "category": "import",
+      "command": {
+        "exe": "godot",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--import"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "exit"
+        }
+      ],
+      "dependsOn": [],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "behavior",
+      "category": "test",
+      "command": {
+        "exe": "godot",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--script",
+          "res://tests/test_counter.gd"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "output",
+          "pattern": "COUNTER_TEST_OK"
+        }
+      ],
+      "dependsOn": [
+        "import"
+      ],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": [
+        "godot-2d.behavior"
+      ]
+    },
+    {
+      "id": "scene",
+      "category": "smoke",
+      "command": {
+        "exe": "godot",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--quit-after",
+          "3"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "output",
+          "pattern": "COUNTER_READY"
+        }
+      ],
+      "dependsOn": [
+        "import"
+      ],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "export",
+      "category": "build",
+      "command": {
+        "exe": "godot",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--export-release",
+          "Windows Desktop",
+          "{run}/counter.exe"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "{run}/counter.exe"
+        }
+      ],
+      "dependsOn": [
+        "behavior",
+        "scene"
+      ],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 240000,
+      "readOnly": true,
+      "ruleRefs": []
+    }
+  ],
+  "install": [],
+  "markers": [
+    "project.godot",
+    "main.tscn",
+    "counter.gd"
+  ],
+  "support": "Windows generated-project run recorded in docs/support-matrix.md",
+  "validation": {
+    "implementation": "implemented",
+    "contentValidation": "passed",
+    "toolchainValidation": "blocked",
+    "agentSessionValidation": "blocked",
+    "platform": "Windows; Linux not exercised"
+  }
+}
