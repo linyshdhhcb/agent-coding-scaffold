@@ -1,0 +1,27 @@
+{
+  "name": "ts-node-service",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "format:check": "prettier --check src test scripts",
+    "lint": "eslint src test scripts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/tasks.test.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "fastify": "5.12.8"
+  },
+  "devDependencies": {
+    "prettier": "3.9.10",
+    "eslint": "9.39.4",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.73.0",
+    "@types/node": "24.19.2"
+  }
+}

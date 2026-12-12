@@ -1,0 +1,222 @@
+{
+  "id": "ts-node-service",
+  "kind": "service",
+  "template": "ts-node-service",
+  "packs": [
+    "ts-node-service"
+  ],
+  "agents": [
+    "codex",
+    "claude",
+    "generic"
+  ],
+  "tools": [
+    {
+      "name": "node",
+      "args": [
+        "--version"
+      ],
+      "pattern": "^v24\\."
+    },
+    {
+      "name": "npm",
+      "args": [
+        "--version"
+      ],
+      "pattern": "^\\d+"
+    }
+  ],
+  "checks": [
+    {
+      "id": "format",
+      "category": "format",
+      "command": {
+        "exe": "npm",
+        "args": [
+          "run",
+          "format:check"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "exit"
+        }
+      ],
+      "dependsOn": [],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "lint",
+      "category": "lint",
+      "command": {
+        "exe": "npm",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "exit"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "type",
+      "category": "type",
+      "command": {
+        "exe": "npm",
+        "args": [
+          "run",
+          "typecheck"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "exit"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "behavior",
+      "category": "test",
+      "command": {
+        "exe": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap",
+          "test/tasks.test.mjs"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "nodeTests"
+        }
+      ],
+      "dependsOn": [],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": [
+        "ts-node-service.behavior"
+      ]
+    },
+    {
+      "id": "build",
+      "category": "build",
+      "command": {
+        "exe": "npm",
+        "args": [
+          "run",
+          "build",
+          "--",
+          "{run}/app"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "{run}/app/server.js"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 240000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "smoke",
+      "category": "smoke",
+      "command": {
+        "exe": "node",
+        "args": [
+          "scripts/smoke.mjs",
+          "{run}/app/server.js"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "output",
+          "pattern": "HTTP_SMOKE_OK"
+        }
+      ],
+      "dependsOn": [
+        "build"
+      ],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    }
+  ],
+  "install": [
+    "npm",
+    "ci",
+    "--no-fund",
+    "--no-audit"
+  ],
+  "markers": [
+    "package.json",
+    "src/server.ts",
+    "scripts/build.mjs",
+    "test/tasks.test.mjs"
+  ],
+  "support": "Windows generated-project run recorded in docs/support-matrix.md",
+  "validation": {
+    "implementation": "implemented",
+    "contentValidation": "passed",
+    "toolchainValidation": "passed",
+    "agentSessionValidation": "blocked",
+    "platform": "Windows; Linux not exercised"
+  }
+}
