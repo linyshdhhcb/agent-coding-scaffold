@@ -1,0 +1,95 @@
+{
+  "id": "cocos-2d",
+  "extends": [
+    "common"
+  ],
+  "rules": [
+    {
+      "id": "cocos-2d.boundaries",
+      "title": "Module boundaries",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "assets/**/*",
+          "settings/**/*"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "review",
+          "refactor",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "review",
+      "checkRefs": [],
+      "conflictsWith": [],
+      "source": {
+        "repository": "acs",
+        "commit": "0.1.0",
+        "path": "packs/cocos-2d.json",
+        "reuse": "original"
+      },
+      "body": "Preserve scene and component UUIDs and meta files. Register input in onEnable and unregister in onDisable. Bind the visible counter and its accessible text to one state update."
+    },
+    {
+      "id": "cocos-2d.behavior",
+      "title": "Exercise observable behavior",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "assets/**/*",
+          "settings/**/*"
+        ],
+        "tasks": [
+          "feature",
+          "bugfix",
+          "review",
+          "refactor",
+          "architecture"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "mechanical",
+      "checkRefs": [
+        "behavior"
+      ],
+      "conflictsWith": [],
+      "source": {
+        "repository": "acs",
+        "commit": "0.1.0",
+        "path": "packs/cocos-2d.json",
+        "reuse": "original"
+      },
+      "body": "Test the public action and its observable result, including the invalid or repeated action. Use an isolated fixture for mutable state."
+    },
+    {
+      "id": "cocos-2d.export-target",
+      "title": "Pin and test the export target",
+      "version": "1",
+      "scope": {
+        "paths": [
+          "assets/**/*",
+          "settings/**/*"
+        ],
+        "tasks": [
+          "feature",
+          "architecture",
+          "review"
+        ]
+      },
+      "level": "required",
+      "verificationKind": "review",
+      "checkRefs": [],
+      "conflictsWith": [],
+      "source": {
+        "repository": "bmad-game-dev-studio",
+        "commit": "1bea732e987ecf8d9c1b82695daf8b8c1954edf5",
+        "path": "src/workflows/3-technical/gds-game-architecture/checklist.md",
+        "reuse": "mechanism"
+      },
+      "body": "Record the editor patch version, target platform, export settings and asset references. Test the built player and preserve the output for the current run."
+    }
+  ]
+}

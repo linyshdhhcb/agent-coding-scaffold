@@ -1,0 +1,112 @@
+{
+  "id": "cocos-2d",
+  "kind": "game",
+  "template": "cocos-2d",
+  "packs": [
+    "cocos-2d"
+  ],
+  "agents": [
+    "codex",
+    "claude",
+    "generic"
+  ],
+  "tools": [
+    {
+      "name": "cocos",
+      "args": [
+        "--version"
+      ],
+      "pattern": "3\\.8\\.5"
+    },
+    {
+      "name": "node",
+      "args": [
+        "--version"
+      ],
+      "pattern": "^v24\\."
+    }
+  ],
+  "checks": [
+    {
+      "id": "build",
+      "category": "build",
+      "command": {
+        "exe": "cocos",
+        "args": [
+          "--project",
+          "{root}",
+          "--build",
+          "platform=web-desktop;name=web-desktop;buildPath=project://{run}/web;startScene=d54bac59-42b2-45a4-afc1-a7992c11914a"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "{run}/web/web-desktop/index.html"
+        }
+      ],
+      "dependsOn": [],
+      "quick": true,
+      "successExitCodes": [
+        36
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 240000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "behavior",
+      "category": "test",
+      "command": {
+        "exe": "node",
+        "args": [
+          "scripts/play.mjs",
+          "{run}/web/web-desktop"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "output",
+          "pattern": "CLICK_TEST_OK"
+        }
+      ],
+      "dependsOn": [
+        "build"
+      ],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": [
+        "cocos-2d.behavior"
+      ]
+    }
+  ],
+  "install": [
+    "npm",
+    "ci",
+    "--no-fund",
+    "--no-audit"
+  ],
+  "markers": [
+    "package.json",
+    "assets/Counter.scene",
+    "assets/Counter.ts"
+  ],
+  "support": "Windows generated-project run recorded in docs/support-matrix.md",
+  "validation": {
+    "implementation": "implemented",
+    "contentValidation": "passed",
+    "toolchainValidation": "blocked",
+    "agentSessionValidation": "blocked",
+    "platform": "Windows; Linux not exercised"
+  }
+}

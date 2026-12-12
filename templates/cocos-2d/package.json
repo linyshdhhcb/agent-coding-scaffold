@@ -1,0 +1,12 @@
+{
+  "name": "acs-counter",
+  "version": "1.0.0",
+  "private": true,
+  "uuid": "6736d649-9bcb-405f-9b58-f07d762028b9",
+  "creator": {
+    "version": "3.8.5"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

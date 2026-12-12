@@ -1,0 +1,104 @@
+[
+  {
+    "__type__": "cc.SceneAsset",
+    "_name": "Counter",
+    "scene": {
+      "__id__": 1
+    }
+  },
+  {
+    "__type__": "cc.Scene",
+    "_name": "Counter",
+    "_children": [
+      {
+        "__id__": 2
+      }
+    ],
+    "_components": [],
+    "_globals": {
+      "__id__": 4
+    },
+    "autoReleaseAssets": false,
+    "_id": "d54bac59-42b2-45a4-afc1-a7992c11914a",
+    "_active": true,
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_layer": 1073741824
+  },
+  {
+    "__type__": "cc.Node",
+    "_name": "Counter",
+    "_parent": {
+      "__id__": 1
+    },
+    "_children": [],
+    "_components": [
+      {
+        "__id__": 3
+      }
+    ],
+    "_id": "d+Zp4Pt5lG8YrHhd0zf6Db",
+    "_active": true,
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_layer": 1073741824
+  },
+  {
+    "__type__": "25rEk2exlE4JnUIcpPYZS6",
+    "_name": "",
+    "node": {
+      "__id__": 2
+    },
+    "_enabled": true,
+    "_id": "dcun7Uw2lC4b2lmCTsblWd"
+  },
+  {
+    "__type__": "cc.SceneGlobals"
+  }
+]
