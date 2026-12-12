@@ -1,0 +1,6 @@
+{
+  "name": "@acs/core",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0"
+}

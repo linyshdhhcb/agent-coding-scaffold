@@ -1,0 +1,10 @@
+.reference-repos/
+.acs-dev/
+.idea/
+node_modules/
+dist/
+*.tgz
+coverage/
+.ruff_cache/
+.pytest_cache/
+__pycache__/

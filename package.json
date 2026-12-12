@@ -1,0 +1,61 @@
+{
+  "name": "agent-coding-scaffold",
+  "version": "0.1.0",
+  "description": "Local engineering standards, templates and verification for coding agents",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "acs": "dist/acs.mjs"
+  },
+  "files": [
+    "dist/",
+    "packs/",
+    "profiles/",
+    "templates/",
+    "schemas/",
+    "licenses/",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/usage.md",
+    "docs/support-matrix.md"
+  ],
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint packages tests scripts",
+    "format": "prettier --check packages scripts tests",
+    "prepack": "npm run build",
+    "sync:upstreams": "node scripts/sync-upstreams.mjs",
+    "test:release": "node scripts/release-smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "commander": "13.1.0",
+    "esbuild": "0.27.7",
+    "eslint": "9.39.4",
+    "execa": "9.6.1",
+    "prettier": "3.9.10",
+    "saxes": "6.0.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "3.2.4",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linyshdhhcb/agent-coding-scaffold.git"
+  },
+  "bugs": {
+    "url": "https://github.com/linyshdhhcb/agent-coding-scaffold/issues"
+  },
+  "homepage": "https://github.com/linyshdhhcb/agent-coding-scaffold#readme"
+}
