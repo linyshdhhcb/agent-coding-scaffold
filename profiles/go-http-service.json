@@ -1,0 +1,183 @@
+{
+  "id": "go-http-service",
+  "kind": "service",
+  "template": "go-http-service",
+  "packs": [
+    "go-http-service"
+  ],
+  "agents": [
+    "codex",
+    "claude",
+    "generic"
+  ],
+  "tools": [
+    {
+      "name": "go",
+      "args": [
+        "version"
+      ],
+      "pattern": "go1\\.(2[4-9]|[3-9][0-9])"
+    }
+  ],
+  "checks": [
+    {
+      "id": "format",
+      "category": "format",
+      "command": {
+        "exe": "gofmt",
+        "args": [
+          "-l",
+          "cmd",
+          "internal"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "emptyStdout"
+        }
+      ],
+      "dependsOn": [],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "vet",
+      "category": "lint",
+      "command": {
+        "exe": "go",
+        "args": [
+          "vet",
+          "./..."
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "exit"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "behavior",
+      "category": "test",
+      "command": {
+        "exe": "go",
+        "args": [
+          "test",
+          "-count=1",
+          "-json",
+          "./..."
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "goTests"
+        }
+      ],
+      "dependsOn": [],
+      "quick": true,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": [
+        "go-http-service.behavior"
+      ]
+    },
+    {
+      "id": "build",
+      "category": "build",
+      "command": {
+        "exe": "go",
+        "args": [
+          "build",
+          "-o",
+          "{run}/tasks{exe}",
+          "./cmd/tasks"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "{run}/tasks{exe}"
+        }
+      ],
+      "dependsOn": [],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 240000,
+      "readOnly": true,
+      "ruleRefs": []
+    },
+    {
+      "id": "smoke",
+      "category": "smoke",
+      "command": {
+        "exe": "{run}/tasks{exe}",
+        "args": [
+          "--smoke"
+        ],
+        "cwd": "."
+      },
+      "evidence": [
+        {
+          "kind": "output",
+          "pattern": "HTTP_SMOKE_OK"
+        }
+      ],
+      "dependsOn": [
+        "build"
+      ],
+      "quick": false,
+      "successExitCodes": [
+        0
+      ],
+      "required": true,
+      "appliesWhen": "always",
+      "timeoutMs": 90000,
+      "readOnly": true,
+      "ruleRefs": []
+    }
+  ],
+  "install": [],
+  "markers": [
+    "go.mod",
+    "cmd/tasks/main.go",
+    "internal/tasks/http.go"
+  ],
+  "support": "Windows generated-project run recorded in docs/support-matrix.md",
+  "validation": {
+    "implementation": "implemented",
+    "contentValidation": "passed",
+    "toolchainValidation": "passed",
+    "agentSessionValidation": "blocked",
+    "platform": "Windows; Linux not exercised"
+  }
+}
