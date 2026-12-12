@@ -1,0 +1,38 @@
+name: ACS verification
+on: [push, pull_request]
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned ACS release
+        env:
+          ACS_PACKAGE: ${{ vars.ACS_PACKAGE || 'agent-coding-scaffold@0.1.0' }}
+        shell: bash
+        run: npm install --global "$ACS_PACKAGE"
+      - name: Install project dependencies
+        run: acs install . --non-interactive
+      - run: acs verify . --preset ci --json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-${{ matrix.os }}
+          path: .acs/reports/
+          include-hidden-files: true
